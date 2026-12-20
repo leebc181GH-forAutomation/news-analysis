@@ -94,8 +94,11 @@ requests 등)을 차단한다. 오직 **WebFetch 도구를 통한 접근만 허�
    ```
    git add data/seen.sqlite3
    git commit -m "Update seen store $(date -u +%Y-%m-%d)"
-   git push
+   git push origin HEAD:main
    ```
+   (클라우드 routine 컨테이너는 보통 detached HEAD 상태이므로, `git push`만
+   실행하면 "not a full refname" 오류로 조용히 실패하고 seen store가 원격에
+   반영되지 않는다. 반드시 `HEAD:main`으로 대상을 명시할 것.)
    커밋할 변경사항이 없으면(오늘 신규 기사가 0건) 조용히 건너뛴다.
 
 7. 완료 후 요약 보고: 오늘 수집 건수, 실패한 소스(있다면), 발송 성공 여부,
